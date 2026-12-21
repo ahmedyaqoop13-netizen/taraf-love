@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أحمد × ترف</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#100d12;
+ color:#f8eaf1;
+ font-family:Tahoma,Arial,sans-serif;
+ text-align:center;
+}
+.card{
+ max-width:440px;
+ margin:65px auto;
+ padding:28px;
+}
+h1{font-size:38px;color:#edabc8}
+h2{color:#edabc8}
+p{line-height:2;font-size:17px}
+button{
+ background:#e9a8c4;
+ color:#24131c;
+ border:0;
+ padding:13px 25px;
+ border-radius:25px;
+ font-size:16px;
+ margin:10px;
+ cursor:pointer;
+}
+input{
+ background:#211922;
+ border:1px solid #d895b5;
+ color:white;
+ padding:14px;
+ border-radius:12px;
+ text-align:center;
+ width:85%;
+ font-size:17px;
+}
+.hidden{display:none}
+.box{
+ background:#211922;
+ border:1px solid #674052;
+ border-radius:18px;
+ padding:22px;
+ margin:22px 0;
+}
+.small{color:#b99aaa;font-size:13px}
+.heart{font-size:45px;animation:pulse 1.5s infinite}
+@keyframes pulse{
+ 50%{transform:scale(1.15)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="lock">
+
+ <div class="heart">♡</div>
+ <h1>مكان لا يعرفه الجميع</h1>
+ <p>بعض الحكايات لا تُفتح إلا بمفتاحها...</p>
+
+ <div class="box">
+  <h2>أهلاً بكِ يا ترف</h2>
+  <p>هل تعرفين كلمة السر؟</p>
+  <input id="pass" type="password" placeholder="اكتبي كلمة السر">
+  <br>
+  <button onclick="unlock()">افتحي الحكاية</button>
+  <p id="error" class="small"></p>
+ </div>
+
+ <p class="small">A secret story • 2026</p>
+</div>
+
+<div class="card hidden" id="site">
+
+ <div class="heart">♥</div>
+ <h1>أحمد × ترف</h1>
+ <p>حكاية لم تكن مجرد صدفة...</p>
+
+ <div class="box">
+  <h2>إلى ترف...</h2>
+  <p>
+  لا أعرف كيف أشرح لكِ كل ما في قلبي،
+  لكنني أعرف أن وجودكِ ترك في حكايتي
+  شيئاً لا يشبه أي شيء آخر.
+  </p>
+  <p>
+  بين كل الوجوه التي مرت،
+  كان لوجهكِ حكاية مختلفة.
+  </p>
+ </div>
+
+ <div class="box">
+  <h2>رسالة من أحمد</h2>
+  <p>
+  يا ترف، لا أريد أن تكون حكايتنا مجرد
+  كلمات جميلة تُقال ثم تُنسى.
+  أتمنى أن تحمل الأيام لنا الخير،
+  وأن تبقى الذكريات الجميلة جزءاً
+  من حكايتنا.
+  </p>
+ </div>
+
+ <div class="box">
+  <h2>شيء لا تعرفينه...</h2>
+  <p>
+  أحياناً تكون أبسط التفاصيل
+  أجمل ما تحتفظ به الذاكرة.
+  كلمة، ضحكة، موقف صغير...
+  أشياء لا يلاحظها أحد،
+  لكنها تعني الكثير.
+  </p>
+ </div>
+
+ <div class="box">
+  <h2>قصيدة صغيرة لكِ</h2>
+  <p>
+  يا ترفُ، وفي عينيكِ سرُّ قصيدتي<br>
+  وبقربِ ذكراكِ الجميلِ أُغنّي<br>
+  إن غابَ صوتُكِ عن مسامعِ خاطري<br>
+  يبقى صداكِ بداخلِي ويُطمئنّي
+  </p>
+ </div>
+
+ <div class="box">
+  <h2>مفاجأة صغيرة</h2>
+  <p>تتذكرين كيوتو؟</p>
+  <p>بعض الأشياء الصغيرة تصبح كبيرة لأنها مرتبطة بمن نحب.</p>
+  <button onclick="surprise()">اكشفي المفاجأة</button>
+  <p id="surpriseText" class="hidden">
+  المفاجأة الحقيقية ليست في الهدية...
+  بل في الشخص الذي يجعل التفاصيل تستحق أن نتذكرها. ♥
+  </p>
+ </div>
+
+ <div class="box">
+  <h2>موسيقى هادئة</h2>
+  <p>لحظات هادئة لهذه الحكاية.</p>
+  <button onclick="music()">♫ تشغيل / إيقاف</button>
+ </div>
+
+ <p class="small">نهاية الصفحة... وليست نهاية الذكريات.</p>
+ <div class="heart">♡</div>
+
+</div>
+
+<script>
+const PASSWORD = "27/11/2026";
+
+function unlock(){
+ if(document.getElementById("pass").value === PASSWORD){
+  document.getElementById("lock").classList.add("hidden");
+  document.getElementById("site").classList.remove("hidden");
+ }else{
+  document.getElementById("error").textContent="هممم... كلمة السر غير صحيحة!";
+ }
+}
+
+function surprise(){
+ document.getElementById("surpriseText").classList.toggle("hidden");
+}
+
+let audioCtx;
+let oscillator;
+let playing=false;
+
+function music(){
+ if(playing){
+  oscillator.stop();
+  playing=false;
+  return;
+ }
+ audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+ oscillator = audioCtx.createOscillator();
+ const gain = audioCtx.createGain();
+ oscillator.type="sine";
+ oscillator.frequency.value=261.63;
+ gain.gain.value=0.025;
+ oscillator.connect(gain);
+ gain.connect(audioCtx.destination);
+ oscillator.start();
+ playing=true;
+}
+</script>
+
+</body>
+</html>
